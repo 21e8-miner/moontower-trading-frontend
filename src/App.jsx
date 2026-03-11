@@ -7,6 +7,9 @@ import './App.css';
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://127.0.0.1:5012';
 
+// Ensure all requests bypass the Localtunnel anti-phishing wall
+axios.defaults.headers.common['Bypass-Tunnel-Reminder'] = 'true';
+
 // Synthetic data generator to simulate the exact setup requested
 // Synthetic generator removed in favor of backend Rolling Automated API (yfinance + pandas)
 
@@ -36,7 +39,7 @@ function App() {
   
   const [chatInput, setChatInput] = useState('');
   const [chatHistory, setChatHistory] = useState([
-    { role: 'system', content: "Welcome. I am synced with Kris Abdelmessih's Moontower Codex and live app.moontower.ai telemetry. Ask me regarding volatility concepts or real-time expected value trades." }
+    { role: 'system', content: "Welcome to the Moontower RAG Beta! 🚀 I am your AI Architect, synced with Kris Abdelmessih's Moontower Codex and live rolling market telemetry. Ask me about the 'Rolling VWAP' strategy or current expected returns on your favorite symbols." }
   ]);
   const [isTyping, setIsTyping] = useState(false);
   const endOfMessagesRef = useRef(null);
@@ -223,13 +226,15 @@ function App() {
     <div className="app-container">
       {/* Sidebar Controls & Telemetry */}
       <div className="glass-panel sidebar">
-        <div className="sidebar-header">
-          <div className="title">
-            <Activity size={24} color="#8b5cf6" /> MoonScan
+        <div className="branding-container">
+          <div className="logo-section">
+            <TrendingUp size={32} color="#8b5cf6" />
+            <div className="brand-info">
+              <h1 className="app-title">MoonScan <span className="beta-badge">BETA</span></h1>
+              <p className="app-subtitle">Algorithmic Pattern Scanner</p>
+            </div>
           </div>
-          <div className="subtitle">Algorithmic Pattern Scanner</div>
         </div>
-
         <div className="controls">
           <div>
             <div className="section-label">Active Scanner Config</div>
